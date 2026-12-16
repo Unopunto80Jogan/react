@@ -178,3 +178,21 @@ body {
     max-width: 60%;
   }
 }
+.barra {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.mensaje {
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  color: var(--texto-suave);
+}
+
+.mensaje-error {
+  border-color: #dc2626;
+  color: #dc2626;
+}
