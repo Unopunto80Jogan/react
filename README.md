@@ -2,6 +2,8 @@
 
 Aplicación React + Vite + TypeScript que muestra y edita una lista de estudiantes. Es la práctica de la Fase 4 del curso: el foco no está en la interfaz, sino en **cómo el sistema de tipos de TypeScript evita errores en tiempo de ejecución** mediante genéricos, uniones discriminadas, comprobación exhaustiva con `never` y tipos de utilidad.
 
+**Demo en producción:** <https://react-flax-nine-17.vercel.app/>
+
 | Comprobación | Estado |
 |---|---|
 | `npx tsc --noEmit` | 0 errores (modo `strict`) |
