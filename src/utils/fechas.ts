@@ -11,3 +11,18 @@ function leerFecha(texto: string): DateTime {
 export function diferenciaEnDias(desde: string, hasta: string): number {
   return Math.round(leerFecha(hasta).diff(leerFecha(desde), "days").days);
 }
+
+export function hoyISO(): string {
+  return DateTime.now().toISODate();
+}
+
+export function diasDesde(fecha: string): number | null {
+  try {
+    return diferenciaEnDias(fecha, hoyISO());
+  } catch (error) {
+    if (error instanceof RangeError) {
+      return null;
+    }
+    throw error;
+  }
+}

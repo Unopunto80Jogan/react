@@ -68,6 +68,7 @@ body {
   padding: 0.875rem 1rem;
   text-align: left;
   vertical-align: middle;
+  white-space: nowrap;
 }
 
 .tabla th {
@@ -163,6 +164,7 @@ body {
     gap: 1rem;
     padding: 0.5rem 1rem;
     border-top: none !important;
+    white-space: normal;
   }
 
   .tabla td::before {

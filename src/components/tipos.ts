@@ -5,4 +5,5 @@ export interface Identificable {
 export interface Columna<T> {
   clave: keyof T & string;
   titulo: string;
+  mostrar?: (fila: T) => string;
 }

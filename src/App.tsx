@@ -4,11 +4,23 @@ import type { Columna } from "./components/tipos";
 import type { EstadoCarga } from "./domain/estado-carga";
 import type { Estudiante } from "./domain/estudiante";
 import { cargarEstudiantes } from "./services/estudiantes-api";
+import { diasDesde } from "./utils/fechas";
+
+function describirAntiguedad(estudiante: Estudiante): string {
+  const dias = diasDesde(estudiante.fechaMatricula);
+  if (dias === null) {
+    return `${estudiante.fechaMatricula} (fecha no válida)`;
+  }
+  if (dias < 0) {
+    return `${estudiante.fechaMatricula} (en ${-dias} días)`;
+  }
+  return `${estudiante.fechaMatricula} (hace ${dias} ${dias === 1 ? "día" : "días"})`;
+}
 
 const columnas: Columna<Estudiante>[] = [
   { clave: "nombre", titulo: "Nombre" },
   { clave: "email", titulo: "Correo" },
-  { clave: "fechaMatricula", titulo: "Matrícula" },
+  { clave: "fechaMatricula", titulo: "Matrícula", mostrar: describirAntiguedad },
   { clave: "notaMedia", titulo: "Nota media" },
 ];
 

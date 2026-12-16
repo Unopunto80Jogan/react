@@ -60,7 +60,7 @@ export function DataTable<T extends Identificable>({
                         onChange={(evento) => cambiarCampo(fila, columna.clave, evento.target.value)}
                       />
                     ) : (
-                      String(fila[columna.clave])
+                      columna.mostrar ? columna.mostrar(fila) : String(fila[columna.clave])
                     )}
                   </td>
                 ))}
