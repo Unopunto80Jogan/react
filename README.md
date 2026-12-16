@@ -24,7 +24,7 @@ Aplicación React + Vite + TypeScript que muestra y edita una lista de estudiant
 2. **Uniones discriminadas.** `EstadoCarga<T>` modela «cargando», «éxito» y «error», cada uno con sus propios datos y sin combinaciones imposibles.
 3. **Exhaustividad con `never`.** Si se añade un estado nuevo y no se trata, el compilador falla.
 4. **Tipos de utilidad.** `Partial<T>` modela el borrador de edición de una fila; `T["id"]` reutiliza el tipo del identificador.
-5. **Librería externa tipada.** `luxon` junto con `@types/luxon` en una función estricta, `diferenciaEnDias`.
+5. **Librería externa tipada.** `luxon` junto con `@types/luxon` en funciones estrictas (`diferenciaEnDias`, `diasDesde`). La tabla las usa para mostrar cuántos días hace que se matriculó cada estudiante, mediante la propiedad opcional `mostrar` de `Columna<T>`.
 
 La explicación detallada, con comparaciones frente a JavaScript, está en [`docs/arquitectura-final.md`](docs/arquitectura-final.md).
 
@@ -103,13 +103,13 @@ npm run build
 > tsc --noEmit && vite build
 
 vite v8.4.4 building client environment for production...
-✓ 19 modules transformed.
+✓ 21 modules transformed.
 computing gzip size...
-dist/index.html                   0.45 kB │ gzip:  0.29 kB
-dist/assets/index-CG_YlfIz.css    2.52 kB │ gzip:  1.03 kB
-dist/assets/index-BxSae7DP.js   222.09 kB │ gzip: 69.63 kB
+dist/index.html                   0.45 kB │ gzip:  0.28 kB
+dist/assets/index-uD7otGcd.css    2.56 kB │ gzip:  1.04 kB
+dist/assets/index-7ov0CIsk.js   293.32 kB │ gzip: 91.80 kB
 
-✓ built in 292ms
+✓ built in 520ms
 ```
 
 Los nombres con el sufijo (`CG_YlfIz`, `BxSae7DP`) son *hashes* del contenido y cambian si cambia el código; los tiempos varían de una máquina a otra.
@@ -160,7 +160,7 @@ src/
 ├── services/
 │   └── estudiantes-api.ts       Carga simulada con retardo y fallo opcional
 └── utils/
-    └── fechas.ts                diferenciaEnDias con luxon
+    └── fechas.ts                diferenciaEnDias y diasDesde con luxon
 docs/
 ├── arquitectura-final.md        Decisiones de tipado y comparación con JavaScript
 └── img/                         Capturas usadas en este README
@@ -178,3 +178,4 @@ docs/
 - Los datos son de ejemplo y se pierden al recargar la página.
 - El campo «Nota media» acepta cualquier texto: si no es numérico, se guarda `NaN`. Falta validación en el formulario.
 - No hay pruebas automáticas; la verificación es por compilación, lint y las pruebas negativas anteriores.
+- La antigüedad («hace N días») se calcula con la fecha de hoy, así que el número cambia cada día; las capturas son de 16/12/2026.
