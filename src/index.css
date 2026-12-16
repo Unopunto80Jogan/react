@@ -1,5 +1,180 @@
+:root {
+  --morado: #5b21b6;
+  --morado-hover: #4c1d95;
+  --fondo: #f5f3ff;
+  --tarjeta: #ffffff;
+  --texto: #1f2937;
+  --texto-suave: #6b7280;
+  --borde: #e5e7eb;
+  --fila-alterna: #faf8ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --morado: #7c3aed;
+    --morado-hover: #8b5cf6;
+    --fondo: #14111f;
+    --tarjeta: #1e1a2e;
+    --texto: #ede9fe;
+    --texto-suave: #a5a0b8;
+    --borde: #2f2a45;
+    --fila-alterna: #231f35;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: system-ui, sans-serif;
-  margin: 2rem;
-  color: #1f2937;
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.pagina {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+.pagina h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.subtitulo {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--texto-suave);
+}
+
+.tabla-contenedor {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(91 33 182 / 8%);
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.875rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabla th {
+  background: var(--morado);
+  color: #ffffff;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabla tbody tr:nth-child(even) {
+  background: var(--fila-alterna);
+}
+
+.tabla tbody tr + tr td {
+  border-top: 1px solid var(--borde);
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.boton {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--morado);
+  border-radius: 8px;
+  background: var(--morado);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.boton:hover {
+  background: var(--morado-hover);
+}
+
+.boton:focus-visible,
+.campo:focus-visible {
+  outline: 3px solid rgb(124 58 237 / 45%);
+  outline-offset: 2px;
+}
+
+.boton-secundario {
+  background: transparent;
+  color: var(--morado);
+}
+
+.boton-secundario:hover {
+  background: rgb(124 58 237 / 12%);
+}
+
+.campo {
+  width: 100%;
+  min-width: 7rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font: inherit;
+}
+
+@media (max-width: 640px) {
+  .tabla thead {
+    display: none;
+  }
+
+  .tabla,
+  .tabla tbody,
+  .tabla tr,
+  .tabla td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla tbody tr {
+    padding: 0.5rem 0;
+  }
+
+  .tabla tbody tr + tr {
+    border-top: 6px solid var(--fondo);
+  }
+
+  .tabla td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    border-top: none !important;
+  }
+
+  .tabla td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .tabla .campo {
+    max-width: 60%;
+  }
 }
